@@ -1,0 +1,22 @@
+# Local development profile: connects to Dockerized / locally-running Postgres + Redis.
+# Dev-only secrets (>= 256 bits). NEVER use these in production.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/contactpia
+    username: contactpia
+    password: contactpia
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+contactpia:
+  jwt:
+    access-secret: local-dev-access-secret-change-me-0123456789abcd
+    refresh-secret: local-dev-refresh-secret-change-me-0123456789ab
+  cors:
+    allowed-origins: http://localhost:3000
+
+logging:
+  level:
+    com.contactpia: DEBUG

@@ -1,0 +1,32 @@
+# Integration-test profile. Points at locally-running Postgres + Redis.
+# (Testcontainers is not used here because Docker Hub image pulls are unavailable
+#  in this environment; CI with Docker access can swap in Testcontainers.)
+spring:
+  datasource:
+    url: ${TEST_DATABASE_URL:jdbc:postgresql://localhost:5432/contactpia_test}
+    username: ${TEST_DATABASE_USERNAME:contactpia}
+    password: ${TEST_DATABASE_PASSWORD:contactpia}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    clean-disabled: false
+  data:
+    redis:
+      host: ${TEST_REDIS_HOST:localhost}
+      port: ${TEST_REDIS_PORT:6379}
+
+contactpia:
+  jwt:
+    access-secret: test-access-secret-0123456789abcdefghijklmnop
+    refresh-secret: test-refresh-secret-0123456789abcdefghijklmnop
+  cors:
+    allowed-origins: http://localhost:3000
+  security:
+    rate-limit:
+      max-requests: 5
+      window-seconds: 60
+    lockout:
+      max-attempts: 3
+      duration-seconds: 60
